@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore packages
+        run: dotnet restore StorySpoiler2026.slnx
+
+      - name: Build solution
+        run: dotnet build StorySpoiler2026.slnx --no-restore
+
+      - name: Run tests
+        run: dotnet test StorySpoiler2026.slnx --no-build
